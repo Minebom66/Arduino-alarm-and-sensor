@@ -1,5 +1,5 @@
 
-
+//Code lock
 int code[] = {1, 3, 2, 1, 3, 2};
 int inpcode[6];
 int inpIndex = 0;
@@ -9,6 +9,7 @@ const int button1 = 2;
 const int button2 = 3;
 const int button3 = 4;
 
+//for sensorn
 int lampstate = 0;
 String serinp;
 const int trigPin = 9;  
@@ -19,7 +20,8 @@ float duration, distance;
 int alarm = 0;
 
 
-
+//Checks if the inputed arrays have the same numbers
+//returns 1 if not returns 0 if they are
 int equal(int arr1[], int arr2[]){
   for (byte i = 0; i < 6; i = i + 1) {
       if (not(arr1[i] == arr2[i])){
@@ -30,6 +32,7 @@ int equal(int arr1[], int arr2[]){
    return 0;
 }
 
+//main function for th sensor
 void sound(){
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
@@ -43,6 +46,7 @@ void sound(){
   Serial.println(distance);
 }
 
+//not really in use
 void lamp() {
   Serial.println("just ran the function");
   if (lampstate == 1){
